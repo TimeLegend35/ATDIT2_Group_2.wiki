@@ -77,11 +77,12 @@ CREATE TABLE child_care_offer_assignment (
 **class_level** table
 | class_level | class_size |
 |-------------|------------|
-| 0[^1]:        |            | 
+| 0 [^1]:        |            | 
 | 1           | 3          |
 | 2           | 3          |
 | 3           | 25         |
 | 4           | 25         |
+
 [^1]:class level 0 is for 5 year olds from Bad Walden to avoid null values in child.class_year and care_offer.youngest_class_level
 
 
@@ -192,4 +193,5 @@ CREATE TABLE child_care_offer_assignment (
 | 15         | 2             |
 | 15         | 5             |
 | 17         | 3             |
+
 [^2]:child still in care offer from last year. 
