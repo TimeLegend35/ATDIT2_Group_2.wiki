@@ -1,28 +1,28 @@
 # INHALT
 
-1. [Introduction](#introduction)
-    a) [Goal and origin of the application](#goal-and-origin)
-    b) [Project Description](#project-description)
-2. [Architecture](#architecture)
-    a) [Overview](#architecture-overview)
-    b) [Database (incl. ERD)](#database)
-    c) [DAO (incl. Klassendiagramm specified on DAO)](#dao)
-    d) [Model](#model)
-        i. [ModelBuilder](#modelbuilder)
-    e) [UI (incl. UI-Mocks)](#ui)
-        i. [Controller](#controller)
-        ii. [Helper](#helper)
-        iii. [Views](#views)
-    f) [Conclusion](#architecture-conclusion)
-3. [Installation guide](#installation-guide)
-    a) [System requirements](#system-requirements)
-    b) [Downloading the application](#downloading)
-    c) [Testing/Troubleshooting](#testing)
-4. [User manual](#user-manual)
-    a) [Getting started](#getting-started)
-    b) [Use Interface overview](#interface-overview)
-    c) [Using the application](#using-application)
-    d) [Go-through of functionalities](#functionalities)
-5. [Developer documentation](#developer-documentation)
-6. [Testing documentation](#testing-documentation)
-7. [Glossar](#glossar)
+1. Introduction
+    a) Goal and origin of the application	
+    b) Project Description	
+2. Architecture
+    a) Overview	
+    b) Database (incl. ERD)	
+    c) DAO (incl. Klassendiagramm specified on DAO)	
+    d) Model	
+        i. ModelBuilder	
+    e) UI (incl. UI-Mocks)	
+        i. Controller	
+        ii. Helper	
+        iii. Views	
+    f) Conclusion	
+3. Installation guide	
+    a) System requirements	
+    b) Downloading the application	
+    c) Testing/Troubleshooting	
+4. User manual	
+    a) Getting started	
+    b) Use Interface overview	
+    c) Using the application	
+    d) Go-through of functionalities	
+5. Developer documentation	
+6. Testing documentation	
+7. Glossar	
