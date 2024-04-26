@@ -118,7 +118,7 @@ In this section, we will provide the SQL code for creating the necessary databas
 Let's dive into the details of the database setup and explore the features and capabilities of our MySQL database hosted on Microsoft Azure.
 
 ---
-### Before going into the details of the database table creation, this Entity Relationship Diagram might help you with a general understanding of the database structure. 
+Before going into the details of the database table creation, this Entity Relationship Diagram might help you with a general understanding of the database structure. 
 ![ERD - 03 04](https://github.com/TimeLegend35/ATDIT2_Group_2/assets/111048739/91e0895a-7711-4164-bc2d-471a4899f4cd)
 
 ---
