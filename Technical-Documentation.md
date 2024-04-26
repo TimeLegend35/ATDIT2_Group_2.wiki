@@ -16,6 +16,17 @@
     - f) [Conclusion](#architecture-conclusion)
 3. [Installation guide](#installation-guide)
     - a) [System requirements](#system-requirements)
+    - b) [Downloading the application](#downloading)
+    - c) [Testing/Troubleshooting](#testing)
+4. [User manual](#user-manual)
+    - a) [Getting started](#getting-started)
+    - b) [Use Interface overview](#interface-overview)
+    - c) [Using the application](#using-application)
+    - d) [Go-through of functionalities](#functionalities)
+5. [Developer documentation](#developer-documentation)
+6. [Testing documentation](#testing-documentation)
+7. [Glossar](#glossar)
+
 
 
 # 1. Introduction:
@@ -42,14 +53,3 @@ The main feature is the registration for extracurricular activities. The usage o
 
 ### Expected Benefits:
 This base solution leads to digitalized day-to-day communication between Bad-Walden citizens and their elementary school. There will be a concentrated space for all topics related to school. Followed by more direct communication, an easier flow of information, and increased efficiency.
-
-    - b) [Downloading the application](#downloading)
-    - c) [Testing/Troubleshooting](#testing)
-4. [User manual](#user-manual)
-    - a) [Getting started](#getting-started)
-    - b) [Use Interface overview](#interface-overview)
-    - c) [Using the application](#using-application)
-    - d) [Go-through of functionalities](#functionalities)
-5. [Developer documentation](#developer-documentation)
-6. [Testing documentation](#testing-documentation)
-7. [Glossar](#glossar)
