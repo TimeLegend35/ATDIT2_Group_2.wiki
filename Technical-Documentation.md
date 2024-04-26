@@ -1,11 +1,20 @@
 # INHALT
 
-1. [Introduction](#introduction)
-    - a) [Goal and origin of the application](#goal-and-origin)
+1. [Introduction](#Introduction)
+    - a) [Goal and origin of the application](#goal-and-origin-of-the-application)
     - b) [Project Description](#project-description)
 2. [Architecture](#architecture)
     - a) [Overview](#architecture-overview)
     - b) [Database (incl. ERD)](#database)
+        - i. [Introduction Database](#introduction-database)
+        - ii. [SQL Code and Content](#sql-code-and-content)
+            - [1. Class Level Table](#class-level-table)
+            - [2. Employee Table](#employee-table)
+            - [3. Child Table](#child-table)
+            - [4. Parent Table](#parent-table)
+            - [5. Care Offer Table](#care-offer-table)
+            - [6. Parent-Child Assignment Table](#parent-child-assignment-table)
+            - [7. Child-Care Offer Assignment Table](#child-care-offer-assignment-table)
     - c) [DAO (incl. Klassendiagramm specified on DAO)](#dao)
     - d) [Model](#model)
         - i. [ModelBuilder](#modelbuilder)
@@ -27,11 +36,9 @@
 6. [Testing documentation](#testing-documentation)
 7. [Glossar](#glossar)
 
+# 1. Introduction
 
-
-# 1. Introduction:
-
-In this introduction, you will gain a general understanding of our project's content, the initial goal behind implementing such an application, and the target audience it aims to reach. For more details, please refer to [Introduction](#introduction).
+In this introduction, you will gain a general understanding of our project's content, the initial goal behind implementing such an application, and the target audience it aims to reach.
 
 ## a) Goal and origin of the application
 
@@ -39,23 +46,23 @@ The idea for the application originated from the city of Bad Walden, which aimed
 
 ## b) Project Description
 
-### Purpose:
+### ``` Purpose: ```
 
 The idea for the application originated from the city of Bad Walden, which aimed to digitize its public institutions to win a digitalization prize. For this purpose, we decided to develop an application precisely for this purpose: digitizing the daily tasks and routines of students, parents, and employees of the elementary school Bad Walden.
 
-### Scope:
+### ``` Scope: ```
 
 To accomplish this goal, the functionalities range from a general timetable to submitting sick notes, or the registration of extracurricular activities. With the “Bad Walden Chat”, we also implemented a form of communication and a general overview of current grades.
 
-### Target audience:
+### ``` Target audience: ```
 
 The target audience ranges from a child and their parents to the employees of the school and city in general. This is why we have created three different personas. Child, parent, and employee. They all have different access rights, views, and functions implemented. This broad sectioning of personas guarantees covering the whole user base.
 
-### Key features:
+### ``` Key features: ```
 
 The main feature is the registration for extracurricular activities. The usage of this feature is connected to the access rights of our Personas. For example, an employee has a different view of the activities as a parent or child. In general, this feature is structured as follows (example for parent-view). The parent can either have an overview of all the available activities with all the needed details, like price, timeline and allowed age group. From then on, the parent can register their child into one of the activities.
 
-### Expected Benefits:
+### ``` Expected Benefits: ```
 
 This base solution leads to digitalized day-to-day communication between Bad-Walden citizens and their elementary school. There will be a concentrated space for all topics related to school. Followed by more direct communication, an easier flow of information, and increased efficiency.
 
@@ -79,22 +86,24 @@ The Model folder houses essential classes that define the core functionality of 
 
 The UI folder adopts the View-Controller architecture to manage the user interface components.
 
-#### Controller
+ > Controller
 
 Contains classes that handle user interactions and application logic. When users interact with the application, such as clicking buttons or submitting forms, the Controller classes respond accordingly, orchestrating the flow of data and actions within the application.
 
-#### Helper
+ > Helper
 
 Similar to Controllers but focused on reusable functionalities. Helper classes encapsulate common tasks or behaviors that are used across multiple parts of the application.
 
-#### Views
+ > Views
 
 Represents the frontend components visible to users. These classes define the various views and interfaces that users interact with. Views are responsible for presenting data to users and capturing user input.
 
+---
 This architecture promotes separation of concerns and modularity, allowing for easier maintenance, testing, and scalability of the application. The clear organization of classes into distinct folders facilitates collaboration among developers and ensures a structured approach to software development.
 
 ## b) Database (incl. ERD)
-### Introduction
+
+### Introduction Database
 
 Welcome to the Database Setup section of the developer documentation for [Your Application Name]. In this section, we will cover the setup and configuration of the MySQL database hosted on Microsoft Azure, which serves as the backbone of our application's data management system.
 
@@ -108,35 +117,33 @@ In this section, we will provide the SQL code for creating the necessary databas
 
 Let's dive into the details of the database setup and explore the features and capabilities of our MySQL database hosted on Microsoft Azure.
 
-
+---
 ### Before going into the details of the database table creation, this Entity Relationship Diagram might help you with a general understanding of the database structure. 
 ![ERD - 03 04](https://github.com/TimeLegend35/ATDIT2_Group_2/assets/111048739/91e0895a-7711-4164-bc2d-471a4899f4cd)
 
-
-
+---
 ### SQL Code and Content
 
 This section presents the SQL code, we used for creating the database tables, along with the explanation of unknown parts, followed by the content of the created tables.
 
-#### 1. Class Level Table
+#### ``` 1. Class Level Table ```
 This table stores information about different class levels (Klassenstufe) and their corresponding class sizes. Each level is uniquely identified by the “class_level” column. 
 
-#### 2. Employee Table
+#### ``` 2. Employee Table ```
 The employee table contains information about the school staff, including teachers, administrators, and other employees. Each employee is identified by a unique employee number. The table also includes the given name and surname of each employee.
 
-#### 3. Child Table
+#### ``` 3. Child Table ```
 This table holds details about the students attending the school. Each student is identified by a unique student ID. Additionally, the table stores information such as the student’s class year, given name, surname, age, and indicators for compulsory school attendance and eligibility for extracurricular Care Offers.
 
-#### 4. Parent Table
+#### ``` 4. Parent Table ```
 The parent table stores information about the parents or guardians of the students. Each parent is identified by a unique parent ID. The table includes fields for the given name, surname, and city of residence of each parent.
 
-#### 5. Care Offer Table
+#### ``` 5. Care Offer Table ```
 This table contains information about extracurricular care offers available to students. Each care offer is identified by a unique care offer ID. The table includes details such as the supervisor-employee number, the age range of students eligible for the care offer, the name and description of the care offer, and the number of available places.
 
-#### 6. Parent-Child Assignment Table
+#### ``` 6. Parent-Child Assignment Table ```
 This table manages the relationship between parents and their children who attend the school. It stores pairs of parent IDs and child IDs, indicating which children are associated with each parent.
 
-#### 7. Child-Care Offer Assignment Table
+#### ``` 7. Child-Care Offer Assignment Table ```
 This table manages the assignment of students to extracurricular care offers. It stores pairs of student IDs and care offer IDs, indicating which students are enrolled in each care offer.
-
 
