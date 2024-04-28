@@ -78,8 +78,8 @@ CREATE TABLE child_care_offer_assignment (
 | class_level | class_size |
 |-------------|------------|
 | 0 [^1]:        |            | 
-| 1           | 3          |
-| 2           | 3          |
+| 1           | 30         |
+| 2           | 30         |
 | 3           | 25         |
 | 4           | 25         |
 
