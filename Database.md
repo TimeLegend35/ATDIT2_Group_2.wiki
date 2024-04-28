@@ -137,7 +137,7 @@ CREATE TABLE child_care_offer_assignment (
 | --------------| -------------------------- | ------------------ | ---------------------| --------------- | ----------- | --------------- |
 | 1 | 101 | 2 | 1 | Hausaufgabenbetreuung | Hilfe bei Hausaufgaben für Klassenstufe 1 und 2 | 20 |
 | 2 | 102 | 4 | 3 | Hort | Betreuung nach der Schule für Klassenstufe 3 und 4 | 15 |
-| 3 | 103 | 2 | 0 | Kreativwerkstatt | Kreatives Gestalten für Klassenstufe 1 und 2 | 25 |
+| 3 | 103 | 2 | 0 | Kreativwerkstatt | Kreatives Gestalten für Klassenstufe 1 und 2 sowie Vorschüler | 25 |
 | 4 | 104 | 4 | 1 | Sport und Bewegung | Sportliche Aktivitäten für alle Klassenstufen | 20 |
 | 5 | 105 | 4 | 4 | Naturerlebnisse | Erkundung der Natur für Klassenstufe 4 | 15 |
 
