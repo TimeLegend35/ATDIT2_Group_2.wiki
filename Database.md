@@ -87,7 +87,7 @@ CREATE TABLE child_care_offer_assignment (
 
 
 **employee** table
-| employee_number | given_name | surname  |
+| employee_id | given_name | surname  |
 | --------------- | ---------- | -------- |
 | 101             | Anna       | Müller   |
 | 102             | Thomas     | Schmidt  |
