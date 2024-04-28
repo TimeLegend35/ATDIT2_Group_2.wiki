@@ -1,12 +1,6 @@
 ## DB setup
 We are hosting our MySQL DB on Azure. 
 
-Microsoft's Azure provides several advantages that might make it a preferable choice over local MySQL databases or DB Mocks, particularly for students engaged in projects. First, it offers exceptional security and compliance features that can be challenging to replicate with limited resources. Machine learning is employed to identify and deter potential data threats, with automatic handling of security updates. This makes the task of protecting data less daunting and more robust.
-
-Moreover, Azure presents built-in data backup and disaster recovery solutions, significantly lowering the risk of data loss amidst faults or system failures. The restoration process of a local database after a failure might not be as straightforward or even achievable, making Azure an invaluable asset in data management.
-
-Lastly, Azure eliminates the necessity for hardware and related maintenance costs, a key distinguishing feature from traditional local databases. There's no need for substantial expenditure on hardware, maintenance, or energy resources associated with running a database. This feature is particularly advantageous for student projects as we cannot require everyone to have sufficient hardware to run a local DB. All these points highlight Azure's strengths in security, cost-effectiveness, and data protection, contributing to its preference over local MySQL databases.
-
 Here is the Set up SQL Code to create the tables
 
 `````
@@ -74,6 +68,9 @@ CREATE TABLE child_care_offer_assignment (
 `````
 
 ## DB Content
+
+This is the content of our DB at the Sart of our demo.
+
 **class_level** table
 | class_level | class_size |
 |-------------|------------|
