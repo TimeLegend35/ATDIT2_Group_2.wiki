@@ -86,8 +86,8 @@ This is the content of our DB at the Sart of our demo.
 **employee** table
 | employee_id | given_name | surname  |
 | --------------- | ---------- | -------- |
-| 101             | Anna       | Müller   |
-| 102             | Thomas     | Schmidt  |
+| 101             | Herrman | Peters|
+| 102             | Anna |  Müller
 | 103             | Sarah      | Fischer  |
 | 104             | Markus     | Weber    |
 | 105             | Laura      | Wagner   |
