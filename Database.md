@@ -95,9 +95,9 @@ This is the content of our DB at the Sart of our demo.
 **child** table
 | student_id | class_year | given_name | surname  | age | compulsory_school_attendance | allowed_for_care_offers |
 |------------|------------|------------|----------|-----|-----------------------------|-------------------------|
-| 1          | 1          | Max        | Schulz   | 7   | True                        | True                    |
-| 2          | 4          | Emma       | Schulz   | 9   | True                        | True                    |
-| 3          | 3          | Peter      | Schulz   | 8   | True                        | True                    |
+| 1          | 1          | Emma| Schulz   | 7   | True                        | True                    |
+| 2          | 4          | Celina       | Schulz   | 9   | True                        | True                    |
+| 3          | 3          | Max      | Schulz   | 8   | True                        | True                    |
 | 4          | 3          | Sophie     | Meier    | 7   | False                       | True                    |
 | 5          | 1          | Lukas      | Becker   | 7   | False                       | True                    |
 | 6          | 2          | Hannah     | Becker   | 7   | False                       | True                    |
