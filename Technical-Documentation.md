@@ -8,7 +8,7 @@ The idea for the application originated from the city of Bad Walden, which aimed
 
 ## b) Project Description
 
-### ``` Purpose: ```
+### Purpose:
 
 The idea for the application originated from the city of Bad Walden, which aimed to digitize its public institutions to win a digitalization prize. For this purpose, we decided to develop an application precisely for this purpose: digitizing the daily tasks and routines of students, parents, and employees of the elementary school Bad Walden.
 
