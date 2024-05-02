@@ -105,6 +105,7 @@ The CareOfferDAO class is responsible for managing database interactions related
     - Output: A list containing the retrieved care offer data as objects.
 
 <b> Dependencies: </b>
+
 The CareOfferDAO class interacts with the DatabaseInteractions interface to execute database queries.
 It also communicates with the CareOffer, Supervisor, and Teacher classes to retrieve care offer-related data from the database
 
@@ -151,6 +152,7 @@ The DBConnector class is responsible for establishing a connection to the databa
     - Output: Returns the number of rows affected by the update operation.
 
 <b> Dependencies: </b>
+
 The DBConnector class relies on external libraries like Dotenv for loading environment variables and utilizes helper classes such as DialogHelper for displaying error alerts. It interacts with other classes within the application to retrieve and manipulate data stored in the database.
 
 ---
@@ -170,6 +172,7 @@ The ParentDAO class is responsible for retrieving parent information from the da
     - Output: Returns a list of object arrays containing the parent information.
 
 <b> Dependencies: </b>
+
 The ParentDAO class depends on the DBConnector class for executing SQL queries and handling database interactions. It interacts with other classes within the application to retrieve parent information from the database.
 
 ---
@@ -180,6 +183,7 @@ The ParentDAO class depends on the DBConnector class for executing SQL queries a
 The StudentDAO class manages interactions with the database related to student data.
 
 <b> Attributes/Properties: </b>
+
     - Static final Logger logger: Logger object for logging messages and exceptions.
 
 <b> Methods: </b>
@@ -204,6 +208,7 @@ The StudentDAO class manages interactions with the database related to student d
     - Output: None
 
 <b> Dependencies: </b>
+
 The StudentDAO class relies on the DBConnector class for executing SQL queries and managing database connections. It interacts with other classes within the application to perform operations related to student data in the database.
 
 ---
@@ -266,6 +271,7 @@ The ModelBuilder class is responsible for building data models of parents, stude
     - Output: Returns a list of Service instances.
 
 <b> Dependencies: </b>
+
 The ModelBuilder class depends on the ParentDAO, StudentDAO, and CareOfferDAO classes for accessing database information. It interacts with the Session class for managing session data and the Logger class for logging messages and exceptions.
 
 ---
@@ -292,6 +298,7 @@ The User class represents a generic user in the system.
 The class User consists of a getter and setter for the attributes: id, first_name, last_name, and residence. Due to the simplicity of such methods, we will not delve deeper into their features.
 
 <b> Dependencies: </b>
+
 The User class depends on the Notification class to manage notifications for the user.
 
 ---
@@ -302,6 +309,7 @@ The User class depends on the Notification class to manage notifications for the
 The Parent class represents a parent entity in the school management system. It encapsulates information about parents, such as their personal details and their associated children.
 
 <b> Attributes/Properties: </b>
+
 None
 
 <b> Methods: </b>
@@ -314,6 +322,7 @@ None
     - Output: List of Student objects representing the children.
 
 <b> Dependencies: </b>
+
 The Parent class depends on the ParentDAO class for accessing parent-related data from the database.
 
 --- 
@@ -375,6 +384,7 @@ The Student class represents a student entity in the school management system. I
 The other methods (mostly getters and setters) are self-explanatory. 
 
 <b> Dependencies: </b>
+
 The Student class relies on several other classes for its functionality. It depends on the CareOfferDAO class to access care offer-related data from the database and indirectly relies on the DBConnector class, as CareOfferDAO uses it to establish database connections. Additionally, it depends on the LanguageHelper class for language-related functionalities, the Session class for managing session-related data, and the StudentDAO class for accessing student-related data from the database.
 
 ---
@@ -392,6 +402,7 @@ The Teacher class represents a teacher in the school management system.
 No used/needed methods available
 
 <b> Dependencies: </b>
+
 The Teacher class has a composition relationship with the Sclass class, as it contains a list of Sclass objects representing the classes taught by the teacher.
 
 ---
@@ -409,6 +420,7 @@ The Supervisor class represents a supervisor in the school management system.
 None
 
 <b> Dependencies: </b>
+
 The Supervisor class has a composition relationship with the Service class, as it contains a list of Service objects representing the services offered by the supervisor.
 
 ---
@@ -430,6 +442,7 @@ The CareOffer class represents a care offer within the school management system.
     - Output: None
 
 <b> Dependencies: </b>
+
 The CareOffer class depends on the following classes:
 
 - CareOfferDAO: For database operations related to care offers.
@@ -451,12 +464,498 @@ The class Service includes many new attributes/variables, which all are self-exp
 The methods (mostly getters and setters) are self-explanatory. 
 
 <b> Dependencies: </b>
+
 None
 
 ---
 
+## 5. UI ##
+As a reminder, a brief description of what the purpose of the model classes is: 
+The UI folder adopts the View-Controller architecture to manage the user interface components
+
+---
+## 5.1 Controller ##
+Contains classes that handle user interactions and application logic. When users interact with the application, such as clicking buttons or submitting forms, the Controller classes respond accordingly, orchestrating the flow of data and actions within the application.
+
+---
+
+### <u> DataController </u> ###
+The DataController interface outlines a contract for controllers responsible for retrieving data within the UI of the school application. It defines a standard method for retrieving data from a specified source within the user interface components of the application.
+
+---
+
+### <u> CareOfferController </u> ###
+
+<b> Purpose: </b>
+The CareOfferController class manages the interactions and logic related to care offers in the user interface.
+
+<b> Attributes/Properties: </b>
+
+    - CareOfferView careOfferView: Instance of CareOfferView for managing the UI components related to care offers.
+
+<b> Methods: </b>
+1. getData ():
+    - Purpose: Retrieves the cached care offer data from the session.
+    - Output: Array containing the cached care offer object.
+
+2. changeCareofferRegistration (CareOffer, careOffer, Student student, Button dialogRegistrationButton):
+    - Purpose: Updates the registration status of a care offer for a student and updates the UI accordingly.
+    - Output: None
+
+3. isRightOfService (CareOffer careOffer, Student student):
+    - Purpose: Determines if the student is right of service for the given care offer.
+    - Output: Boolean indicating whether the student is right of service.
+
+4. pauseButton (Button button, int seconds):
+    - Purpose: Disables the given button for the specified number of seconds, then re-enables it.
+    - Output: None
+
+5. updatesValuesFromObjects (CareOffer careOffer):
+    - Purpose: Updates the values in the care offer view based on the provided CareOffer object.
+    - Output: None
+
+<b> Dependencies: </b>
+
+- CareOffer: For managing care offer data.
+- Student: For interacting with student data.
+- LanguageHelper: For language-related functionalities.
+- Session: For managing session-related data.
+- CareOfferView: For updating UI components related to care offers.
 
 
+---
+
+### <u> CareofferMarketplaceController </u> ###
+
+<b> Purpose: </b>
+The CareOfferMarketplaceController class manages the interactions and navigation related to care offers in the marketplace view.
+
+<b> Attributes/Properties: </b>
+None
+
+<b> Methods: </b>
+1. showObjectPage (CareOffer careOffer):
+    - Purpose: Saves the given CareOffer in the session and navigates into the careOffer Object Page
+    - Output: None
+
+2. getData ():
+    - Purpose: Retrieves the cached list of care offers from the session.
+    - Output: Array containing the cached list of care offer objects.
+
+<b> Dependencies: </b>
+
+- Main: For navigation purposes.
+- CareOffer: For managing care offer data.
+- Session: For managing session-related data.
+
+---
+
+### <u> LoginController </u> ###
+
+<b> Purpose: </b>
+The LoginController class manages user interactions and navigation related to the login functionality of the application.
+
+<b> Attributes/Properties: </b>
+
+    - loginView loginView: LoginView object representing the view for user login.
+
+<b> Methods: </b>
+1. handleLoginButtonPressed (String username, String password):
+    - Purpose: Handles the login button press event.
+    - Output: None
+
+2. showMainView ():
+    - Purpose: Shows the main view by navigating to it using the navigation helper.
+    - Output: None
+
+3. handleLanguageChange (Languague language):
+    - Purpose: Handles the language change event.
+    - Output: None
+
+<b> Dependencies: </b>
+
+- LoginView: Provides access to the login view components.
+- LanguageHelper: Manages language-related functionalities.
+- LoginHelper: Manages login authentication.
+- navigationHelper: Navigates between views in the application.
+- Language: Represents the selected language
+
+---
+
+### <u> MainController </u> ###
+
+<b> Purpose: </b>
+The MainController class manages the main view of the application, including its sidebar buttons and navigation functionality
+
+<b> Attributes/Properties: </b>
+
+    - MainView mainView: MainView object representing the main view of the application.
+
+<b> Methods: </b>
+1. attachSidebarEvents ():
+    - Purpose: Attaches events to the sidebar buttons to handle navigation when clicked.
+    - Output: None
+
+<b> Dependencies: </b> 
+
+- MainView: Provides access to the main view components.
+- navigationHelper: Navigates between views in the application.
+- Button: Represents the sidebar buttons in the main view.
+
+---
+
+## 5.2 Helper ##
+Similar to Controllers but focused on reusable functionalities. Helper classes encapsulate common tasks or behaviors that are used across multiple parts of the application.
+
+---
+
+### <u> DialogHelper </u> ###
+
+<b> Purpose: </b>
+The DialogHelper class provides utility methods for displaying alert dialogs, including timed alert dialogs that automatically close after a specified time.
+
+<b> Attributes/Properties: </b>
+
+None
+
+<b> Methods: </b>
+1. showAlertDialog (Alert.AlertType type, String title, String content):
+    - Purpose: Displays an alert dialog with the specified type, title, and content.
+    - Output: None
+
+2. showTimedAlertDialog (Alert.AlertType type, String title, String content, int displayTimeInSeconds):
+    - Purpose: Displays a timed alert dialog with the specified type, title, and content. The dialog automatically closes after the specified time.
+    - Output: None
+
+<b> Dependencies: </b>
+
+- Alert: Represents the alert dialog in JavaFX.
+- Label: Represents the text label in JavaFX.
+- Region: Represents a resizable area in JavaFX.
+- Timeline: Represents a timeline of KeyFrames in JavaFX.
+- AtomicInteger: Provides an int value that may be updated atomically.
+- LanguageHelper: Provides language-related functionalities.
+
+---
+
+### <u> Language </u> ###
+
+<b> Purpose: </b>
+The Language enum provides a set of supported languages with their display names, IDs, and country codes. It also allows retrieving language enums based on their IDs.
+
+<b> Attributes/Properties: </b>
+
+    - final String displayName: String representing the display name of the language.
+
+    - final String id: String representing the ID of the language.
+
+    - final String country: String representing the country code of the language.
+
+
+<b> Methods: </b>
+The methods (mostly getters and setters) are self-explanatory
+
+<b> Dependencies: </b>
+
+None
+
+---
+
+### <u> LanguagueHelper </u> ###
+
+<b> Purpose: </b>
+The LanguageHelper class provides methods for managing localization and retrieving localized strings from resource bundles.
+
+<b> Attributes/Properties: </b>
+
+    - static Locale locale: String representing the display name of the language.
+
+    - static final Logger logger: Logger object for logging messages and exceptions.
+
+
+<b> Methods: </b>
+The methods (mostly getters and setters) are self-explanatory
+
+<b> Dependencies: </b>
+
+This class depends on the Language enum for setting the locale. It also relies on the ResourceBundle class for accessing localized strings and the Logger class for logging messages and exceptions. Additionally, it indirectly depends on the DBConnector class due to the logger's reference.
+
+---
+
+### <u> LoginHelper </u> ###
+
+<b> Purpose: </b>
+The LoginHelper class provides methods for authenticating users during login operations.
+
+<b> Attributes/Properties: </b>
+
+    - static Session session: Session object for managing session-related data.
+
+    - static final Logger logger: Logger object for logging messages and exceptions.
+
+
+<b> Methods: </b>
+1. authenticate (String username, String password):
+    - Purpose: Authenticates the user based on the provided username and password. If authentication is successful, it sets the current user in the session and logs the authentication-related messages using the logger. In case of authentication failure, it shows an alert dialog.
+    - Output: true if authentication is successful, false otherwise
+
+<b> Dependencies: </b>
+
+This class depends on several other classes and components:
+
+- It relies on the Logger class for logging messages and exceptions.
+- It depends on the Session class for managing session-related data.
+- It uses the ModelBuilder class to build user models based on the provided identifiers.
+- It interacts with the LanguageHelper class for retrieving localized strings used in logging and dialog messages.
+- It uses the Alert class for displaying dialog messages to the user.
+
+
+---
+
+### <u> NavigationHelper </u> ###
+
+<b> Purpose: </b>
+The NavigationHelper class assists in navigating between different views in the application.
+
+<b> Attributes/Properties: </b>
+
+    - static final Logger logger: Logger object for logging messages and exceptions.
+
+    - Static final int WINDOW_WIDTH: Constant integer representing the width of the application window.
+
+    - Static final int WINDOW_HEIGHT: Constant integer representing the height of the application window.
+
+    - Final Stage primaryStage: The primary stage of the application.
+
+    - MainView mainView: An instance of the MainView class representing the main view of the application.
+
+
+<b> Methods: </b>
+1. navigateTo (String viewName):
+    - Purpose: Navigates to the specified view by loading the appropriate scene. Also sets the title of the primary stage based on the view being navigated to.
+    - Output: None
+
+2. setContentView (String viewId):
+    - Purpose: Sets the content view of the main stage based on the given view ID. Also logs the navigation-related messages using the logger. Diplays an alert log if the view is not found.
+    - Output: None
+
+3. setContentView (Object object):
+    - Purpose: Sets the content view of the main stage based on the given object page. Also logs the navigation-related messages using the logger. Diplays an alert log if the view is not found.
+    - Output: None
+
+<b> Dependencies: </b>
+
+This class depends on several other classes and components:
+
+- It relies on the Logger class for logging messages and exceptions.
+- It uses the MainView class to represent the main view of the application.
+- It interacts with the DialogHelper class for displaying alert dialogs to the user.
+- It relies on specific view classes (e.g., CareOfferMarketplaceView, ImageViewMockup) to create content views based on view IDs or object types.
+- It uses JavaFX classes (Scene, VBox, Text, Alert) for managing scenes, layouts, and dialogs in the user interface.
+
+---
+
+### <u> Session </u> ###
+
+<b> Purpose: </b>
+The Session class manages the session-related data for the application, including the current user, cached care offers, and cached lists of care offers.
+
+<b> Attributes/Properties: </b>
+
+    - Static Session instance: Static variable holding the singleton instance of the Session class.
+
+    - User currentUser: Instance variable representing the current user logged into the session.
+
+    - CareOffer cachedCareOffer: Instance variable representing the cached care offer object.
+
+    - List<CareOffer> cachedCareOfferList: Instance variable representing the cached list of care offer objects.
+
+
+<b> Methods: </b>
+The methods (mostly getters and setters) are self-explanatory
+
+<b> Dependencies: </b>
+
+This class does not depend on any other classes or components within the application. However, it interacts with the User and CareOffer classes to manage user and care offer data.
+
+---
+## 5.3 Views ##
+Represents the frontend components visible to users. These classes define the various views and interfaces that users interact with. Views are responsible for presenting data to users and capturing user input.
+
+---
+### <u> CareOfferMarketplaceView </u> ###
+
+<b> Purpose: </b>
+The CareOfferMarketplaceView class represents the user interface for displaying care offers in the marketplace. It includes functionality to display care offers with their titles, descriptions, and buttons to view details.
+
+<b> Attributes/Properties: </b>
+
+    - CareOfferMarketPlaceController controller: Instance variable representing the controller associated with the view.
+
+    - VBox contentBox:. Instance variable representing the main container for the content of the view.
+
+
+<b> Methods(in this case only Constructor): </b>
+1. CareOfferMarketPlaceView ():
+Initializes the view by creating a VBox to contain the care offers. It populates the view with care offers retrieved from the controller's data. It also checks the user type and separates registered and unregistered offers for students.: 
+
+<b> Dependencies: </b>
+
+This class depends on the CareOfferMarketplaceController, LanguageHelper, and Session classes to retrieve care offer data and manage session information. It also depends on JavaFX UI components for layout and display.
+
+---
+
+### <u> CareOfferView </u> ###
+
+<b> Purpose: </b>
+This CareOfferView class represents the user interface for viewing and editing care offers.
+
+<b> Attributes/Properties: </b>
+
+    - CareOffer careOffer Represents the care offer being viewed or edited.
+
+    - CareOfferController controller: Manages interactions between the view and the data model.
+
+    - ObservableList<ObjectPageAttributeElementsContainer> uiElements: Observable list containing containers for UI elements related to care offer attributes. 
+
+    - …
+
+
+<b> Methods: </b>
+1. createTopContainer ():
+    - Purpose: Creates the top navigation container with back and edit buttons and provides navigation options and editing capability.
+    - Output: HBox containing navigation buttons.
+
+2. addEditButtonIfNeeded (HBox container):
+    - Purpose: Adds an edit button to the top container if the user is authorized and allows authorized users to edit care offer details.
+    - Output: Edit button added to the container if user is authorized.
+
+3. createRegisterButtonIfNeeded ():
+    - Purpose: Adds an edit button to the top container if the user is authorized.
+    - Output: Edit button added to the container if user is authorized.
+
+4. openRegistrationDialog (User user):
+    - Purpose: Opens a registration dialog for a care offer based on the number of children a parent has.
+    - Output: Registration dialog displayed.
+
+5. addContentForDialog (Dialog<User> dialog, Parent parent):
+    - Purpose: Adds content to the registration dialog for a parent with multiple children.
+    - Output: Children displayed in the dialog for registration.
+
+6. showNoChildrenAlert ():
+    - Purpose: Displays an alert dialog indicating that there are no children connected to the current user. It has the purpose of preparing UI elements for displaying care offer details.
+    - Output: UI elements instantiated and configured.
+
+7. instantiateAttributes ():
+    - Purpose: Instantiates attributes for the offer and sets up UI elements for each attribute.
+    - Output: HBox containing navigation buttons.
+
+8. addAllAttributesToGridPane (GridPane gridPane):
+    - Purpose: Adds all instantiated attributes to the provided GridPane.
+    - Output: Attributes added to the GridPane.
+
+9. addAttributeToGridPane (GridPane gridPane, Label label, Node initialUiNode, Node editModeUiNode):
+    - Purpose: Add individual attribute to the GridPane.
+    - Output: Attribute added to the GridPane.
+
+<b> Dependencies: </b>
+
+- CareOfferController: Manages interaction between the view and the data model.
+- DialogHelper: Assists in displaying alert dialogs.
+- LanguageHelper: Assists in language localization.
+- Session: Manages the current user session and provides access to the current user.
+- User, Parent, Student: Represent different types of users interacting with the system.
+- Button, TextField, Label, VBox, HBox, GridPane: JavaFX UI elements used for constructing the view.
+
+---
+
+### <u> LoginView </u> ###
+
+<b> Purpose: </b>
+The LoginView class represents the UI view for the login screen of the application. It allows users to enter their credentials, select a language, and sign in to the system.
+
+<b> Attributes/Properties: </b>
+
+    - Static final Logger logger: Logger object for logging messages and exceptions.
+
+    - Final LoginController loginController: Manages the interaction between the view and the login functionality.
+
+    - ComboBox<String> lauguageComboBox: ComboBox for selecting the language.
+
+    - …
+
+<b> Methods: </b>
+1. instantiveAttributes ():
+    - Purpose: Initializes and configures the attributes for the user interface.
+    - Output: UI elements instantiated and configured.
+
+2. addLanguageBox ():
+    - Purpose: Creates and configures a ComboBox for selecting a language.
+    - Output: ComboBox for selecting a language.
+
+3. updateTextsFromResourceBundle ():
+    - Purpose: Updates the texts of various UI elements in the LoginView using the values from the resource bundle.
+    - Output: UI elements updated with new text.
+
+<b> Dependencies: </b>
+
+- LoginController: Manages the interaction between the view and the login functionality.
+- DialogHelper: Assists in displaying alert dialogs.
+- Language: Enum representing supported languages.
+- LanguageHelper: Assists in language localization.
+- DBConnector: Provides database connectivity (used for logging purposes).
+- TextField, PasswordField, CheckBox, Button, ComboBox, Text, VBox, HBox, BorderPane, Insets, Background, BackgroundFill, CornerRadii, Pos, Color, FontWeight, StringConverter: JavaFX UI elements used for constructing the view.
+
+---
+
+### <u> MainView </u> ###
+
+<b> Purpose: </b>
+The MainView class represents the main view of the application. It contains a sidebar view and a dynamic content area where different views can be displayed based on user interaction.
+
+<b> Attributes/Properties: </b>
+
+    - SideBarView siderbarView: Represents the sidebar view of the application.
+
+    - SplitPane mainSplitPane: SplitPane is used to divide the main view into the sidebar and dynamic content area.
+
+    - MainController mainController: Manages the interaction between the main view and other components.
+
+
+<b> Methods: </b>
+The methods (mostly getters and setters) are self-explanatory
+
+<b> Dependencies: </b>
+
+- SidebarView: Represents the sidebar view of the application.
+- MainController: Manages the interaction between the main view and other components.
+- Node, SplitPane, BorderPane, VBox: JavaFX UI elements used for constructing the view.
+
+---
+
+### <u> SidebarView </u> ###
+
+<b> Purpose: </b>
+The SidebarView class represents the sidebar view of the application. It provides navigation options and user information within the application's interface.
+
+<b> Attributes/Properties: </b>
+
+None
+
+<b> Methods: </b>
+1. SidebarView ():
+    - Purpose: Initializes the sidebar view by setting up various sections, labels, buttons, and user information.
+    - Output: Sidebar view displayed with navigation options and user information.
+
+<b> Dependencies: </b>
+
+- LanguageHelper: Assists in language localization.
+- Session: Manages user session and user information.
+- Admin: Represents an administrator user in the application.
+- MainController: Handles navigation within the application.
+- Button, Label, HBox, VBox, Separator, Insets, Pos, FontWeight, Font: JavaFX UI elements used for constructing the view.
+
+---
 
 
 
