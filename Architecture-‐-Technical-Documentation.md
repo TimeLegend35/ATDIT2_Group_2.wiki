@@ -1,4 +1,4 @@
-# Architecture #
+# <u> Architecture </u> # 
 In this section, we provide an overview of the architecture of our software system. We'll discuss the high-level structure, components, and technologies used in its development. Understanding the architecture is essential for grasping how the system functions and how its various parts interact. Let's dive in and explore the architecture behind our project.
 
 ## 1. Overview ##
@@ -75,18 +75,39 @@ As a reminder, a brief description of what the purpose of DAO classes is:
 
 This folder contains classes responsible for communicating with the database. These classes handle tasks such as retrieving data from the database, updating records, and performing other database operations. They serve as the bridge between the application and the database, facilitating seamless data access.
 
-#### CareOfferDAO ####
+---
+
+#### <u> CareOfferDAO </u> ####
 
 <b> Purpose </b>
 The CareOfferDAO class is responsible for managing database interactions related to care offers within the school system. It provides methods to retrieve care offer data from the database.
 
 <b> Attributes/Properties </b>
-- Static final Logger logger: Logger object for logging messages and exceptions.
+    - Static final Logger logger: Logger object for logging messages and exceptions.
 
 <b> Methods </b>
+1. get (int careOfferId):
 
+    - Purpose: Retrieves a single care offer from the database based on the provided care offer ID.
+    - Output: A list containing the retrieved care offer data as objects. If no care offer is found, an error message is printed 
+
+2. write (List<Object[]> targets):
+    - Purpose: Updates multiple care offers in the database with the provided data.
+    - Output: Returns the number of executions performed on the database, providing feedback on the success or failure of the update operations.
+
+3. getCareOffersIdsForStudent (int studentId):
+    - Purpose: Retrieves all care offers associated with a specific student from the database. This is used in cases, where a student wants to view all his registered care offers
+    - Output: A list containing the retrieved care offer data as objects.
+
+4. getAllCareOffers ():
+    - Purpose: Retrieves all care offers from the database. This is needed for displaying every care offer in our “marketplace”. 
+    - Output: A list containing the retrieved care offer data as objects.
 
 <b> Dependencies </b>
+The CareOfferDAO class interacts with the DatabaseInteractions interface to execute database queries.
+It also communicates with the CareOffer, Supervisor, and Teacher classes to retrieve care offer-related data from the database
+
+---
 
 
 
