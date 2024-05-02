@@ -174,13 +174,11 @@ This is the content of our DB at the Sart of our demo.
 **child_care_offer_assignment** table
 | student_id | care_offer_id |
 |------------|---------------|
-| 1          | 1             |
 | 1          | 3             |
-| 2          | 2             |
+| 2          | 4             |
 | 2          | 5             |
-| 3          | 3[^2]:             | 
+| 3          | 3 [^2]             |
 | 3          | 4             |
-| 4          | 2             |
 | 7          | 4             |
 | 8          | 1             |
 | 9          | 5             |
@@ -189,6 +187,5 @@ This is the content of our DB at the Sart of our demo.
 | 10         | 4             |
 | 15         | 2             |
 | 15         | 5             |
-| 17         | 3             |
 
 [^2]:child still in care offer from last year. 
