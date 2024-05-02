@@ -149,7 +149,6 @@ This is the content of our DB at the Sart of our demo.
 | 2         | 3        |
 | 3         | 4        |
 | 4         | 4        |
-| 4         | 13       |
 | 5         | 5        |
 | 5         | 6        |
 | 6         | 5        |
@@ -170,6 +169,7 @@ This is the content of our DB at the Sart of our demo.
 | 11        | 16       |
 | 12        | 12       |
 | 12        | 17       |
+
 
 **child_care_offer_assignment** table
 | student_id | care_offer_id |
