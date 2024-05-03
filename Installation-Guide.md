@@ -48,3 +48,4 @@ For user convenience, you can also build a jar file with the following steps:
     a. To build a jar file, we first have to wake up the database. This is done by starting the program once through IntelliJ – Launcher class.
 
     b. After that, you have to click on the maven symbol on the right and double-click install
+When executing the jar file make sure to have the .env in the same directory!
